@@ -1,0 +1,35 @@
+name: render-chunk
+on:
+  workflow_dispatch:
+    inputs:
+      from_frame: {description: "first frame (inclusive)", required: true}
+      to_frame: {description: "last frame (exclusive, half-open window)", required: true}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - name: system libs for headless chrome
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2t64 || sudo apt-get install -y -qq libasound2
+      - run: npm ci --no-audit --no-fund
+      - name: render chunk
+        env:
+          VIDEO: pocong
+          FROM: ${{ inputs.from_frame }}
+          TO: ${{ inputs.to_frame }}
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts Video "out/chunk-${FROM}-${TO}.mp4" \
+            --frames="${FROM}-$((TO-1))" --gl=swangle --concurrency=4 \
+            --codec=h264 --crf=18 --muted
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ inputs.from_frame }}-${{ inputs.to_frame }}
+          path: out/chunk-${{ inputs.from_frame }}-${{ inputs.to_frame }}.mp4
+          if-no-files-found: error
