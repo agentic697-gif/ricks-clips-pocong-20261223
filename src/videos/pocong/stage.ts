@@ -50,6 +50,8 @@ export function stage(f: number): Stage {
       poc = {...poc, hop: 0, sway: Math.sin(lf / 16) * 0.025, letters: 1,
         open: Math.max(0, Math.min(1, (t - 0.25) / 0.3)),
         tilt: Math.max(0, Math.min(1, (t - 0.62) / 0.25)) * 0.16};
+      P.push({who: 'gramin3', p: [-1.8, 0, 7.8], act: 'idle', expr: 'worried', gaze});
+      P.push({who: 'woman', p: [1.8, 0, 7.8], act: 'cross', expr: 'worried', gaze});
       break;
   }
   autoGaze(P, []);

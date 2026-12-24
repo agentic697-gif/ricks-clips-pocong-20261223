@@ -15,8 +15,8 @@ export const TAKES: Take[] = [
     K(R.takut, ['pocong', 'gramin2', 'youngman'], 'FS', 10, 7, 44, {push: 1.08})]},
   {name: 'berhenti', why: 'the hopping stops, one letter left', keys: [
     K(R.berhenti, ['pocong', 'gramin3', 'woman'], 'FS', -10, 5, 44, {push: 1.1})]},
-  {name: 'amplop', why: 'close on the envelope opening, gravestones behind', keys: [
-    K(R.amplop, 'pocong', 'MS', 8, 4, 42, {push: 1.12})]},
+  {name: 'amplop', why: 'the envelope opens, villagers watching from the sides', keys: [
+    K(R.amplop, ['pocong', 'gramin3', 'woman'], 'FS', -10, 5, 44, {push: 1.1})]},
 ];
 export const KICKS: Kick[] = [];
 export const WHIPS: Whip[] = [];
